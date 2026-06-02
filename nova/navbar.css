@@ -1,0 +1,101 @@
+.navbar{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    padding:22px 8%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    z-index:999;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(0,0,0,.35);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    transition:.4s;
+}
+
+.navbar.active{
+
+    background:rgba(5,0,15,.95);
+
+    box-shadow:0 0 25px rgba(183,0,255,.2);
+}
+
+.logo{
+
+    font-size:30px;
+
+    font-family:'Orbitron';
+
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    background:linear-gradient(90deg,#ff00cc,#7d2cff);
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+.navbar ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:40px;
+}
+
+.navbar a{
+
+    color:white;
+
+    text-decoration:none;
+
+    position:relative;
+
+    transition:.3s;
+
+    font-weight:500;
+}
+
+.navbar a::after{
+
+    content:'';
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0%;
+
+    height:2px;
+
+    background:linear-gradient(90deg,#ff00cc,#7d2cff);
+
+    transition:.4s;
+}
+
+.navbar a:hover{
+
+    color:#ff00cc;
+}
+
+.navbar a:hover::after{
+
+    width:100%;
+}

@@ -1,0 +1,230 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#05010d;
+    overflow-x:hidden;
+    color:white;
+}
+
+.hero{
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.hero::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:600px;
+    height:600px;
+
+    background:radial-gradient(circle,
+    rgba(183,0,255,.25),
+    transparent 70%);
+
+    border-radius:50%;
+
+    filter:blur(60px);
+
+    animation:pulse 6s infinite;
+
+    z-index:1;
+}
+
+.bg-video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom,
+    rgba(0,0,0,.5),
+    rgba(10,0,20,.9));
+}
+
+.hero-content{
+    position:relative;
+    z-index:5;
+    text-align:center;
+}
+
+.main-logo{
+    width:340px;
+    animation:float 4s ease-in-out infinite;
+    filter:drop-shadow(0 0 35px #c300ff);
+}
+
+.hero-content h1{
+    font-size:72px;
+    font-family:'Orbitron';
+    margin-top:20px;
+
+    background:linear-gradient(90deg,#fff,#ff00cc,#7b2cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+    margin-top:20px;
+    color:rgba(255,255,255,.7);
+    font-size:18px;
+}
+
+.hero-buttons{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.btn{
+    padding:16px 38px;
+    border-radius:16px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::before{
+
+    content:'';
+
+    position:absolute;
+
+    top:0;
+    left:-100%;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.35),
+    transparent
+    );
+
+    transition:.7s;
+}
+
+.btn:hover::before{
+
+    left:100%;
+}
+
+.primary{
+    background:linear-gradient(90deg,#ff00cc,#7d2cff);
+    color:white;
+    box-shadow:0 0 30px rgba(183,0,255,.5);
+}
+
+.primary::after{
+
+    content:'';
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:16px;
+
+    padding:2px;
+
+    background:linear-gradient(
+    90deg,
+    #ff00cc,
+    #7d2cff,
+    #00e5ff,
+    #ff00cc);
+
+    background-size:400%;
+
+    animation:borderAnim 6s linear infinite;
+
+    z-index:-1;
+}
+
+.primary:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 60px rgba(183,0,255,.9);
+}
+
+.glass{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1);
+    color:white;
+}
+
+.glass:hover{
+    background:rgba(255,255,255,.15);
+}
+
+.glass-card,
+.hero-content,
+.footer{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:1s;
+}
+
+.active-reveal{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+}
+
+@keyframes pulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+@keyframes borderAnim{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:400%;
+    }
+}
